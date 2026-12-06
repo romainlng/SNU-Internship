@@ -33,14 +33,20 @@ Every model was trained on a laptop GPU (RTX 4070) on small datasets (CIFAR-10, 
 ## What was done, step by step
 
 ### 1. Foundations
-PyTorch tutorials (tensors, automatic differentiation, a first CIFAR-10 classifier), an MLP on FashionMNIST, and a character-level recurrent network that guesses the language of a surname. The goal was to master the training loop before moving to self-supervised learning.
+I followed three official PyTorch tutorials:
+
+- [Deep Learning with PyTorch: A 60 Minute Blitz](https://docs.pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html): tensors, automatic differentiation, a first CIFAR-10 classifier;
+- [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html): an MLP on FashionMNIST;
+- [NLP From Scratch: Classifying Names with a Character-Level RNN](https://docs.pytorch.org/tutorials/intermediate/char_rnn_classification_tutorial.html): a recurrent network that guesses the language of a surname.
+
+The goal was to master the training loop before moving to self-supervised learning.
 
 ### 2. SimCLR: contrastive learning
 A ResNet-18 adapted to 32×32 images learns, without labels, to bring together two augmented views of the same image and push apart the other images of the batch (NT-Xent loss, temperature 0.5, projection head of dimension 128).
 
 - 20 epochs with batches of 256, in 44 minutes.
 - Sanity check of the loss on random vectors: 2.70, against a theoretical value of log(2N−1) = 2.71.
-- Evaluation: a linear classifier on the frozen encoder reaches **42.3%** on the CIFAR-10 test set (10% for chance), plus t-SNE, nearest neighbours and a confusion matrix.
+- Evaluation: a linear classifier on the frozen encoder reaches **42.3%** on the CIFAR-10 test set (10% for chance), plus t-SNE, nearest neighbours and a confusion matrix. The logistic regression stopped at its 1,000-iteration limit before fully converging, so this score may be slightly underestimated.
 - Why far below the paper: SimCLR needs hundreds of epochs and very large batches (more negatives). 20 epochs with batches of 256 is a small budget.
 
 ### 3. Vision Transformer
@@ -80,7 +86,7 @@ V-JEPA pre-training: the loss collapses to almost zero within a few epochs:
 
 ![V-JEPA training curves](assets/vjepa_training_curves.png)
 
-Figure labels are in French, as in the original notebooks.
+The notebooks from step 2 onwards are explained and commented in French, and so are the figure labels.
 
 ## Running the notebooks
 
