@@ -14,7 +14,7 @@ This repository is the learning codebase of my research internship. The goal was
 
 Every model was trained on a laptop GPU (RTX 4070) on small datasets (CIFAR-10, synthetic videos), then analysed before moving to the next step. The full write-up is in [`report/Final_Report_Romain_Langlois.pdf`](report/Final_Report_Romain_Langlois.pdf).
 
-> **How this project was made.** I built this project with the help of **Claude** (Anthropic), which I used as a tutor and pair programmer. Claude helped me write the algorithms and understand the papers, which let me learn much faster than I could have alone. I ran all the experiments on my own machine.
+> **How this project was made.** I built this project with the help of **Claude** (Anthropic), which I used as a tutor and pair programmer. Claude helped me write the algorithms and understand the papers, which let me learn much faster than I could have alone. For one early exercise (`01_foundations/learn-the-basics/02_MLP_FashionMNIST.ipynb`), I also used **Gemini** (Google) to generate a fill-in-the-blanks version of the code, which I then completed. I ran all the experiments on my own machine.
 
 > **Note on dates.** This code was written between June and August 2026, during the internship. I cleaned it up and published it in December 2026, with Prof. Kim's agreement, which is why the history of these notebooks on GitHub starts then.
 
